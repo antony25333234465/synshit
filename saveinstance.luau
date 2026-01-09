@@ -3101,12 +3101,11 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 
 			-- TODO: Improve all sort of overrides & exceptions in the code (code below is awful)
 if "Source" == propertyName then
-    -- Añadir tu comentario al inicio del script
     val = "-- saved by the anthu decompiler gui\n" .. val
-
     tag = "ProtectedString"
     value = XML_Descriptors.__PROTECTEDSTRING(val)
     whitelisted = true
+
 
 			elseif "Name" == propertyName then
 				whitelisted = true
