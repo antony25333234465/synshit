@@ -3096,27 +3096,28 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 		local Ref = Instance.new(className) -- ! Assuming anything passed here is Creatable
 		local Item = ReturnItem(Ref.ClassName, Ref)
 
-		for propertyName, val in properties do
-			local whitelisted, value, tag
+for propertyName, val in properties do
+    local whitelisted, value, tag
 
-			-- TODO: Improve all sort of overrides & exceptions in the code (code below is awful)
-if "Source" == propertyName then
-    val = "-- saved by the anthu decompiler gui\n" .. val
-    tag = "ProtectedString"
-    value = XML_Descriptors.__PROTECTEDSTRING(val)
-    whitelisted = true
+    -- INYECCIÓN DE TU COMENTARIO
+    if propertyName == "Source" then
+        val = "-- saved by anthu decompiler gui\n" .. val
+    end
 
+    if "Source" == propertyName then
+        tag = "ProtectedString"
+        value = XML_Descriptors.__PROTECTEDSTRING(val)
+        whitelisted = true
+    elseif "Name" == propertyName then
+        whitelisted = true
+        value, tag = ReturnValueAndTag(val, "string")
+    end
 
-			elseif "Name" == propertyName then
-				whitelisted = true
-				value, tag = ReturnValueAndTag(val, "string") -- * Doubt ValueType will change
-			end
-
-			if whitelisted then
-				Item ..= ReturnProperty(tag, propertyName, value)
-			end
-		end
-		Item ..= "</Properties>"
+    if whitelisted then
+        Item ..= ReturnProperty(tag, propertyName, value)
+    end
+end
+	Item ..= "</Properties>"
 		return Item
 	end
 
